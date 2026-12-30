@@ -44,12 +44,35 @@ const bugSchema = new mongoose.Schema(
         message: `Status must be one of: ${STATUSES.join(', ')}`,
       },
     },
-    cause: { type: String, trim: true, default: '' },
-    fix: { type: String, trim: true, default: '' },
+    cause: {
+      type: String,
+      trim: true,
+      default: '',
+      required: [isResolved, 'Cause is required to resolve a bug'],
+    },
+    fix: {
+      type: String,
+      trim: true,
+      default: '',
+      required: [isResolved, 'Fix is required to resolve a bug'],
+    },
     resolvedAt: { type: Date, default: null },
   },
   // Adds createdAt and updatedAt automatically.
   { timestamps: true }
 );
+
+// Mongoose sets "this" to the bug being checked.
+function isResolved() {
+  return this.status === 'Resolved';
+}
+
+// Runs on create and update, but only changes the date when the status changes.
+// So editing a bug that is already Resolved keeps its old resolvedAt.
+bugSchema.pre('save', function () {
+  if (this.isModified('status')) {
+    this.resolvedAt = this.status === 'Resolved' ? new Date() : null;
+  }
+});
 
 export default mongoose.model('Bug', bugSchema);
