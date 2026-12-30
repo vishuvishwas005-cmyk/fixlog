@@ -1,6 +1,6 @@
 // Runs when no route matched the request.
 export function notFound(req, res) {
-  res.status(404).json({ message: `Not found: ${req.method} ${req.path}` });
+  res.status(404).json({ message: `Not found: ${req.method} ${req.originalUrl}` });
 }
 
 // Express knows this is an error handler because it has 4 parameters.
