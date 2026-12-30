@@ -1,4 +1,5 @@
 import express from 'express';
+import bugRoutes from './routes/bugRoutes.js';
 import { notFound, errorHandler } from './middleware/errorHandler.js';
 
 const app = express();
@@ -10,6 +11,8 @@ app.use(express.json());
 app.get('/api/health', (req, res) => {
   res.json({ status: 'ok' });
 });
+
+app.use('/api/bugs', bugRoutes);
 
 // These two must stay last: they run only when no route above answered.
 app.use(notFound);
