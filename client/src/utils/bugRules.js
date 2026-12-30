@@ -21,5 +21,9 @@ export function validateBug(bug) {
   if (!bug.description.trim()) errors.description = 'Describe the problem';
   if (!bug.project.trim()) errors.project = 'Write the project name';
   if (!bug.owner.trim()) errors.owner = 'Every bug must have an owner';
+  if (bug.status === 'Resolved') {
+    if (!bug.cause.trim()) errors.cause = 'Write the cause before you mark it Resolved';
+    if (!bug.fix.trim()) errors.fix = 'Write the fix before you mark it Resolved';
+  }
   return errors;
 }

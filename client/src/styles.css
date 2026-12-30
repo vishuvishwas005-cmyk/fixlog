@@ -360,7 +360,35 @@ section {
 }
 
 .collection h2 {
+  max-width: 6.3em;
   font-size: clamp(44px, 8vw, 138px);
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.filters input,
+.filters select {
+  height: 50px;
+  padding: 0 18px;
+  border: 2px solid var(--ink);
+  border-radius: 99px;
+  background: #fff;
+}
+
+.filters input {
+  width: 270px;
+}
+
+.result-count {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 0 0 20px;
+  font-weight: 650;
 }
 
 .empty {
@@ -422,8 +450,8 @@ section {
   transform: scale(1.07) rotate(-4deg);
 }
 
-/* The pin */
-.specimen::after {
+/* The pin: only for fixed bugs */
+.specimen.pinned::after {
   content: '';
   position: absolute;
   top: 50%;
@@ -621,6 +649,14 @@ section {
 
   .pills li {
     flex: none;
+  }
+
+  .filters input {
+    width: 100%;
+  }
+
+  .filters select {
+    flex: 1;
   }
 
   .dialog[open],

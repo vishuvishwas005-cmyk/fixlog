@@ -23,7 +23,8 @@ async function request(path, options = {}) {
   return data;
 }
 
-export const getBugs = () => request('/bugs');
+// filters can have search, status and severity. With no filters, all bugs come back.
+export const getBugs = (filters = {}) => request(`/bugs?${new URLSearchParams(filters)}`);
 
 export const getSimilarBugs = (title) =>
   request(`/bugs/similar?title=${encodeURIComponent(title)}`);
