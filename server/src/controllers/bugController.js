@@ -1,4 +1,4 @@
-import Bug from '../models/Bug.js';
+import Bug, { SEVERITIES, STATUSES } from '../models/Bug.js';
 import { getSimilarity } from '../utils/similarity.js';
 
 // Only these fields can be set by the user. Anything else is ignored.
@@ -31,9 +31,39 @@ export async function createBug(req, res) {
   res.status(201).json(bug);
 }
 
-// GET /api/bugs
+// Makes special characters such as ( * [ . $ count as normal text in a search.
+// MongoDB rejects a raw null character (\0), so it is written as \x00.
+function escapeRegex(text) {
+  return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replaceAll('\0', '\\x00');
+}
+
+// GET /api/bugs?search=...&status=...&severity=...
+// All three are optional and work together. An empty value counts as not sent.
 export async function listBugs(req, res) {
-  const bugs = await Bug.find().sort({ createdAt: -1 });
+  const { search, status, severity } = req.query;
+
+  // Express gives a list instead of text when a value is sent more than once.
+  for (const [name, value] of Object.entries({ search, status, severity })) {
+    if (Array.isArray(value)) {
+      return res.status(400).json({ message: `Send ${name} only once` });
+    }
+  }
+  if (status && !STATUSES.includes(status)) {
+    return res.status(400).json({ message: `Status must be one of: ${STATUSES.join(', ')}` });
+  }
+  if (severity && !SEVERITIES.includes(severity)) {
+    return res.status(400).json({ message: `Severity must be one of: ${SEVERITIES.join(', ')}` });
+  }
+
+  const filter = {};
+  if (status) filter.status = status;
+  if (severity) filter.severity = severity;
+  if (search) {
+    const pattern = new RegExp(escapeRegex(search), 'i'); // i = ignore capital letters
+    filter.$or = [{ title: pattern }, { cause: pattern }, { fix: pattern }];
+  }
+
+  const bugs = await Bug.find(filter).sort({ createdAt: -1 });
   res.json(bugs);
 }
 
