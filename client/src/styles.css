@@ -532,6 +532,30 @@ section {
   display: none;
 }
 
+.similar {
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: var(--lime);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.similar p,
+.similar ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.similar li {
+  margin-top: 8px;
+  overflow-wrap: anywhere;
+}
+
+.similar span {
+  display: block;
+}
+
 .form-row {
   display: grid;
   grid-template-columns: 1fr 1fr;

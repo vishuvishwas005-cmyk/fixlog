@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import SimilarFixes from './SimilarFixes.jsx';
 import { SEVERITIES, STATUSES, EMPTY_BUG, validateBug } from '../utils/bugRules.js';
 
 export default function BugForm({ bug, pictures, onSave, onDelete, onClose }) {
@@ -77,6 +78,7 @@ export default function BugForm({ bug, pictures, onSave, onDelete, onClose }) {
           <input {...field('title')} placeholder="Add to cart shows 404" />
           {fieldError('title')}
         </label>
+        <SimilarFixes title={form.title} currentId={bug._id} />
         <label>
           What happens?
           <textarea {...field('description')} rows="2" />

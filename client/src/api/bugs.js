@@ -25,6 +25,9 @@ async function request(path, options = {}) {
 
 export const getBugs = () => request('/bugs');
 
+export const getSimilarBugs = (title) =>
+  request(`/bugs/similar?title=${encodeURIComponent(title)}`);
+
 export const createBug = (bug) =>
   request('/bugs', { method: 'POST', body: JSON.stringify(bug) });
 
