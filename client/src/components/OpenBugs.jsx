@@ -25,6 +25,10 @@ export default function OpenBugs({
     <section className="open-bugs" id="open-bugs">
       <div className="hold">
         <h2>{getHeadline(bugs, loading, error)}</h2>
+      </div>
+
+      {/* A second layer, so the beetles walk over the heading but under the text and buttons. */}
+      <div className="hold front">
         {!loading && !error && <Dashboard bugs={allBugs} />}
 
         <div className="floor-info">

@@ -232,6 +232,7 @@ section {
 }
 
 .open-bugs {
+  display: grid;
   height: 135vh;
 }
 
@@ -239,6 +240,15 @@ section {
   position: sticky;
   top: 0;
   height: 100vh;
+}
+
+/* Both layers of the open bugs section share one place. */
+.open-bugs .hold {
+  grid-area: 1 / 1;
+}
+
+.hold.front {
+  z-index: 2;
 }
 
 .hold h2 {
@@ -389,7 +399,7 @@ section {
   flex-wrap: wrap;
   align-items: end;
   justify-content: space-between;
-  gap: 24px;
+  gap: 44px 24px;
   margin-bottom: 40px;
 }
 
