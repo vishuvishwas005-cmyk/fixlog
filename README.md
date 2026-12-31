@@ -185,13 +185,13 @@ They use Node's built-in test runner and one extra library, `mongodb-memory-serv
 
 I used Code0 in VS Code for these four tasks:
 
-| Task | What Code0 did | Result |
-|---|---|---|
-| Rule for Resolved bugs | Changed `Bug.js` so cause and fix are required, and `resolvedAt` is set or cleared with the status | Worked without corrections |
-| Search and filters | Changed `bugController.js` to search three fields, combine filters, and treat special characters as normal text | Worked without corrections |
-| Dashboard numbers | Added `statsController.js` and `statsRoutes.js`, and connected them in `app.js` | Worked without corrections |
-| Automated tests | Wrote `bugs.test.js` with 60 API tests on a temporary database | All 60 pass. They found no bugs in the app |
+| Task | What Code0 did | What I checked | Result |
+|---|---|---|---|
+| Rule for Resolved bugs | Changed `Bug.js` so cause and fix are required, and `resolvedAt` is set or cleared with the status | I tried to save a Resolved bug without a cause and fix. Red messages appeared | Worked without corrections |
+| Search and filters | Changed `bugController.js` to search three fields, combine filters, and treat special characters as normal text | I searched for `button` and `(` on the live site, and it worked well | Worked without corrections |
+| Dashboard numbers | Added `statsController.js` and `statsRoutes.js`, and connected them in `app.js` | I added a bug, and "Not fixed yet" went up from 3 to 4 | Worked without corrections |
+| Automated tests | Wrote `bugs.test.js` with 60 API tests on a temporary database | I ran `npm test` and saw 60 pass and 0 fail | They found no bugs in the app |
 
-The first three results were checked again with API requests on a temporary MongoDB database. The tests were checked by breaking a copy of the app in 11 ways, and they caught every mistake.
+Claude Code also checked the first three results with API requests on a temporary database. It checked the tests by breaking a copy of the app in 11 ways, and they caught every mistake.
 
-**Other AI help:** I also used Claude Code. It wrote much of the rest of the code, including the website and the other API parts, helped plan the project, ran checks and drafted this README.
+**Other AI help:** Claude Code wrote much of the rest of the code, including the website and the other API parts, helped plan the project, ran checks and drafted this README.
