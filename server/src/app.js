@@ -1,6 +1,7 @@
 import path from 'node:path';
 import express from 'express';
 import bugRoutes from './routes/bugRoutes.js';
+import statsRoutes from './routes/statsRoutes.js';
 import { notFound, errorHandler } from './middleware/errorHandler.js';
 
 const app = express();
@@ -14,6 +15,7 @@ app.get('/api/health', (req, res) => {
 });
 
 app.use('/api/bugs', bugRoutes);
+app.use('/api/stats', statsRoutes);
 
 // In production this server also sends the built React website.
 if (process.env.NODE_ENV === 'production') {
