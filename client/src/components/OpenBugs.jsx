@@ -1,3 +1,5 @@
+import Dashboard from './Dashboard.jsx';
+
 function getHeadline(bugs, loading, error) {
   if (loading) return 'Looking for bugs';
   if (error) return 'Bugs did not load';
@@ -9,6 +11,7 @@ function getHeadline(bugs, loading, error) {
 }
 
 export default function OpenBugs({
+  allBugs,
   bugs,
   loading,
   error,
@@ -22,6 +25,7 @@ export default function OpenBugs({
     <section className="open-bugs" id="open-bugs">
       <div className="hold">
         <h2>{getHeadline(bugs, loading, error)}</h2>
+        {!loading && !error && <Dashboard bugs={allBugs} />}
 
         <div className="floor-info">
           {error && (

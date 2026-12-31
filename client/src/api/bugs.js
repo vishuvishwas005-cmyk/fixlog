@@ -29,6 +29,8 @@ export const getBugs = (filters = {}) => request(`/bugs?${new URLSearchParams(fi
 export const getSimilarBugs = (title) =>
   request(`/bugs/similar?title=${encodeURIComponent(title)}`);
 
+export const getStats = () => request('/stats');
+
 export const createBug = (bug) =>
   request('/bugs', { method: 'POST', body: JSON.stringify(bug) });
 

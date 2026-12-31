@@ -99,6 +99,7 @@ export default function App() {
 
       <Intro />
       <OpenBugs
+        allBugs={bugs}
         bugs={openBugs}
         loading={!isReady}
         error={loadError}

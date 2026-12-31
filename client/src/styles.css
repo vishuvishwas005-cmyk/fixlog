@@ -265,6 +265,40 @@ section {
   max-width: 6.2em;
 }
 
+.stats,
+.stats-message {
+  position: absolute;
+  z-index: 2;
+  top: calc(13vh + 13.5vw);
+  left: var(--side);
+  margin: 0;
+}
+
+.stats {
+  display: grid;
+  gap: 16px;
+}
+
+.stats div {
+  display: flex;
+  flex-direction: column-reverse;
+}
+
+.stats dt {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.stats dd {
+  margin: 0;
+  font-size: clamp(28px, 3vw, 52px);
+  font-stretch: 125%;
+  font-weight: 850;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
 .floor-info {
   position: absolute;
   z-index: 2;
@@ -633,6 +667,28 @@ section {
   .facts h2 {
     top: 13vh;
     bottom: auto;
+  }
+
+  .stats,
+  .stats-message {
+    top: calc(13vh + 125px);
+    right: var(--side);
+  }
+
+  .stats {
+    grid-template-columns: 1fr 1fr 1.5fr;
+  }
+
+  .stats div {
+    justify-content: flex-end;
+  }
+
+  .stats dt {
+    font-size: 13px;
+  }
+
+  .stats dd {
+    font-size: 21px;
   }
 
   .floor-info {
