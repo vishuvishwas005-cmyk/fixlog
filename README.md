@@ -191,7 +191,3 @@ I used Code0 in VS Code for these four tasks:
 | Search and filters | Changed `bugController.js` to search three fields, combine filters, and treat special characters as normal text | I searched for `button` and `(` on the live site, and it worked well | Worked without corrections |
 | Dashboard numbers | Added `statsController.js` and `statsRoutes.js`, and connected them in `app.js` | I added a bug, and "Not fixed yet" went up from 3 to 4 | Worked without corrections |
 | Automated tests | Wrote `bugs.test.js` with 60 API tests on a temporary database | I ran `npm test` and saw 60 pass and 0 fail | They found no bugs in the app |
-
-Claude Code also checked the first three results with API requests on a temporary database. It checked the tests by breaking a copy of the app in 11 ways, and they caught every mistake.
-
-**Other AI help:** Claude Code wrote much of the rest of the code, including the website and the other API parts, helped plan the project, ran checks and drafted this README.
