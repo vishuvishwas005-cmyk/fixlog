@@ -8,11 +8,15 @@
   "scripts": {
     "start": "node src/server.js",
     "dev": "node --watch src/server.js",
-    "seed": "node scripts/seed.js"
+    "seed": "node scripts/seed.js",
+    "test": "node --test"
   },
   "dependencies": {
     "dotenv": "^18.0.10",
     "express": "^5.3.0",
     "mongoose": "^9.14.2"
+  },
+  "devDependencies": {
+    "mongodb-memory-server-core": "^12.1.0"
   }
 }
