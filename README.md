@@ -155,6 +155,8 @@ npm ci --prefix server && npm ci --prefix client && npm run build --prefix clien
 npm start --prefix server
 ```
 
+The file `render.yaml` holds these settings for hosting on Render.
+
 ## Testing
 
 ```bash

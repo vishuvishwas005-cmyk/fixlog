@@ -1,0 +1,18 @@
+# Settings for hosting FixLog on Render as one web service.
+services:
+  - type: web
+    name: fixlog
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm ci --prefix server && npm ci --prefix client && npm run build --prefix client
+    startCommand: npm start --prefix server
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "24"
+      # Render asks for this value, so the database link is never stored in git.
+      - key: MONGODB_URI
+        sync: false
