@@ -77,6 +77,7 @@ fixlog/
     src/middleware/      404 and error answers
     src/utils/           Compares bug titles
     scripts/seed.js      Adds sample bugs
+    test/                Automated API tests
 ```
 
 The form checks the fields first, so the user gets a quick answer. The server checks the same rules again, because a request can also reach the API without the website.
@@ -154,6 +155,19 @@ npm ci --prefix server && npm ci --prefix client && npm run build --prefix clien
 npm start --prefix server
 ```
 
+## Testing
+
+```bash
+cd server
+npm test
+```
+
+There are 60 automated API tests. They cover adding, resolving, searching, filtering and deleting bugs, similar fixes, the dashboard numbers, and wrong input.
+
+The tests start their own temporary MongoDB and never use the database in `.env`. The first run downloads MongoDB (several hundred MB), so it needs internet and takes longer.
+
+They use Node's built-in test runner and one extra library, `mongodb-memory-server-core`. The website has no automated tests. It was checked in the browser.
+
 ## Known limitations
 
 - There is no login. Anyone who can open the app can add, change or delete bugs.
@@ -163,14 +177,15 @@ npm start --prefix server
 
 ## How I used Code0
 
-I used Code0 in VS Code for these parts of the API:
+I used Code0 in VS Code for these four tasks:
 
 | Task | What Code0 did | Result |
 |---|---|---|
 | Rule for Resolved bugs | Changed `Bug.js` so cause and fix are required, and `resolvedAt` is set or cleared with the status | Worked without corrections |
 | Search and filters | Changed `bugController.js` to search three fields, combine filters, and treat special characters as normal text | Worked without corrections |
 | Dashboard numbers | Added `statsController.js` and `statsRoutes.js`, and connected them in `app.js` | Worked without corrections |
+| Automated tests | Wrote `bugs.test.js` with 60 API tests on a temporary database | All 60 pass. They found no bugs in the app |
 
-Each result was checked again with API requests on a temporary MongoDB database before it was committed.
+The first three results were checked again with API requests on a temporary MongoDB database. The tests were checked by breaking a copy of the app in 11 ways, and they caught every mistake.
 
 **Other AI help:** I also used Claude Code. It wrote much of the rest of the code, including the website and the other API parts, helped plan the project, ran checks and drafted this README.
