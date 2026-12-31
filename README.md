@@ -2,6 +2,10 @@
 
 FixLog is a small bug tracker that remembers how each bug was fixed, so a team does not solve the same bug twice.
 
+**Live demo:** https://fixlog-jzv3.onrender.com
+
+The demo runs on a free plan, so the first visit can take about a minute. It uses sample bugs, and there is no login.
+
 ![FixLog home page](docs/screenshots/home.jpg)
 
 ## The problem
